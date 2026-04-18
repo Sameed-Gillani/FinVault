@@ -1,0 +1,165 @@
+/* styles/filterPanel.css */
+
+.filter-panel {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  position: sticky;
+  top: 88px;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+}
+
+.filter-panel::-webkit-scrollbar {
+  width: 4px;
+}
+.filter-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+.filter-panel::-webkit-scrollbar-thumb {
+  background: var(--navy-400);
+  border-radius: 4px;
+}
+
+.filter-panel__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.filter-panel__title {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.filter-panel__count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gold-500);
+  background: rgba(201, 168, 76, 0.1);
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+.filter-panel__reset {
+  font-size: 11px;
+  padding: 3px 10px;
+  color: var(--text-muted);
+}
+.filter-panel__reset:hover {
+  color: var(--risk-high);
+}
+
+.filter-section {
+  margin-bottom: 22px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.filter-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.filter-section__label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+
+/* Checkbox rows */
+.filter-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-secondary);
+  transition: color 0.15s ease;
+}
+.filter-checkbox:hover {
+  color: var(--text-primary);
+}
+
+.filter-checkbox input[type="checkbox"] {
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border: 1px solid var(--navy-300);
+  border-radius: 4px;
+  background: var(--input-bg);
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: border-color 0.2s, background 0.2s;
+}
+.filter-checkbox input[type="checkbox"]:checked {
+  background: var(--gold-500);
+  border-color: var(--gold-500);
+}
+.filter-checkbox input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  top: -1px;
+  left: 2px;
+  font-size: 10px;
+  color: var(--navy-900);
+  font-weight: 700;
+}
+
+.filter-checkbox__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.filter-checkbox__label {
+  font-size: 13px;
+}
+
+/* Range inputs */
+.filter-range-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filter-range {
+  width: 100%;
+  appearance: none;
+  height: 4px;
+  background: var(--navy-400);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+.filter-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--gold-500);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.filter-range::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.filter-hint {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  line-height: 1.4;
+}
